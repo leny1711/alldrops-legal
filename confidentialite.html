@@ -23,7 +23,7 @@
 <main>
 <p class="logo"><svg role="img" aria-label="All Drops" width="150" height="38" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 140"><g transform="translate(0 0)"><path d="M0 110L37 0H61L98 110H73L66 88H32L25 110ZM39 67H59L49 35Z" fill="#f1fbf5" fill-rule="evenodd"/></g><g transform="translate(105 0)"><rect width="22" height="110" fill="#f1fbf5"/></g><g transform="translate(136 0)"><rect width="22" height="110" fill="#f1fbf5"/></g><g transform="translate(196 0) scale(1)"><g transform="translate(0 0)"><rect width="22" height="110" fill="#f1fbf5"/><path d="M28 11L38.00 11.00A44 44 0 0 1 72.67 82.09" fill="none" stroke="#ff9fc4" stroke-width="22"/><path d="M66.28 88.71A44 44 0 0 1 38.00 99.00H28" fill="none" stroke="#4d8571" stroke-width="22"/></g><g transform="translate(98 0)"><path d="M11 40V110M11 80C11 59 22 51 42 51" fill="none" stroke="#f1fbf5" stroke-width="22"/></g><g transform="translate(140 0)"><circle cx="35" cy="75" r="24" fill="none" stroke="#f1fbf5" stroke-width="22"/></g><g transform="translate(218 0)"><path d="M11 40V140" fill="none" stroke="#f1fbf5" stroke-width="22"/><circle cx="35" cy="75" r="24" fill="none" stroke="#f1fbf5" stroke-width="22"/></g><g transform="translate(292 0)"><g transform="translate(-490 0)"><path d="M538 57C533 51 526 49.5 519 49.5H516A12.75 12.75 0 0 0 516 75H524A12.75 12.75 0 0 1 524 100.5H520C511 100.5 503 98 497 91" fill="none" stroke="#f1fbf5" stroke-width="20"/></g></g></g></svg></p>
 <h1>Confidentialité</h1>
-<p class="date">Mise à jour le 21 décembre 2026</p>
+<p class="date">Mise à jour le 28 décembre 2026</p>
 
 <p>Les règles d'utilisation sont sur la page <a href="cgu.html">Conditions d'utilisation</a>.</p>
 
@@ -38,12 +38,13 @@
   <li><strong>Ton e-mail, seulement si tu le donnes.</strong> Il sert à retrouver ton compte sur un autre téléphone, avec un code reçu par mail. On ne t'envoie rien d'autre.</li>
   <li><strong>Tes choix</strong> : les univers et les marques que tu suis.</li>
   <li><strong>Ce que tu fais dans l'appli</strong> : les drops pour lesquels tu as demandé un rappel, tes « j'aime / j'aime pas », tes signalements « C'est faux ».</li>
+  <li><strong>L'adresse de notification de ton iPhone</strong>, seulement si tu autorises les notifications, et tes choix d'alertes. Apple donne cette adresse (une suite de chiffres et de lettres) : elle sert à te prévenir d'un nouveau drop d'une marque que tu suis, ou d'une date qui change. Tu coupes ces alertes dans Profil.</li>
   <li><strong>Les drops que tu proposes</strong> : nom, marque, date, prix, lieu et lien que tu as écrits.</li>
   <li><strong>Ton adresse IP</strong>, gardée un temps court par notre hébergeur, pour bloquer les abus (par exemple quelqu'un qui crée des centaines de comptes).</li>
 </ul>
 
 <h2>Ce qui reste sur ton téléphone</h2>
-<p>Les couleurs de l'appli et tes réglages de rappels (la veille, une heure avant) restent sur ton téléphone. Les notifications sont programmées par le téléphone lui-même : on n'a pas besoin d'un identifiant de notification.</p>
+<p>Les couleurs de l'appli et tes réglages de rappels (la veille, une heure avant) restent sur ton téléphone. Ces rappels sont programmés par le téléphone lui-même. Seules les alertes (nouveau drop, date qui change) partent de notre serveur.</p>
 
 <h2>Ce que l'appli ne fait pas</h2>
 <ul>
@@ -58,9 +59,11 @@
 <h2>Qui d'autre les voit</h2>
 <ul>
   <li><strong>Supabase</strong> héberge la base de données et les comptes.</li>
+  <li><strong>Apple</strong> livre les alertes sur ton iPhone. Il reçoit l'adresse de notification et le texte de l'alerte.</li>
+  <li><strong>GitHub</strong> fait tourner le robot qui prépare les alertes.</li>
   <li><strong>Anthropic</strong> (l'IA Claude) lit les drops que tu proposes pour vérifier qu'ils sont vrais. Il reçoit le texte de la proposition, jamais ton e-mail.</li>
 </ul>
-<p>Ces deux prestataires peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD (clauses contractuelles types de la Commission européenne). Ils ne peuvent pas s'en servir pour autre chose.</p>
+<p>Supabase et Anthropic peuvent traiter des données hors de l'Union européenne, avec les garanties prévues par le RGPD (clauses contractuelles types de la Commission européenne). Ils ne peuvent pas s'en servir pour autre chose. Apple et GitHub peuvent aussi en traiter hors de l'Union européenne, selon leurs propres règles de confidentialité.</p>
 
 <h2>Combien de temps</h2>
 <p>Tant que ton compte existe. Dans l'appli, <strong>Profil › Effacer mes données</strong> supprime tout tout de suite, sur le téléphone et sur nos serveurs : choix, rappels, votes, signalements, propositions et e-mail.</p>
