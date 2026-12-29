@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Drops, l'appli des sorties limitées</title>
+<meta name="description" content="All Drops est une appli française qui annonce les sorties limitées et envoie un rappel avant l'ouverture.">
+<meta property="og:title" content="All Drops, l'appli des sorties limitées">
+<meta property="og:description" content="Les prochains drops de tes marques, avec leur date et un rappel avant l'ouverture.">
+<meta name="theme-color" content="#0e2a22">
+<style>
+/* Charte All Drops (docs/charte) : sapin et rose, Lexend. La forme en D (droite arrondie) est celle des affiches et des boutons de l'appli. */
+@font-face { font-family: Lexend; font-weight: 900; font-display: swap; src: url(charte/police/Lexend-Black.ttf); }
+@font-face { font-family: Lexend; font-weight: 700; font-display: swap; src: url(charte/police/Lexend-Bold.ttf); }
+:root {
+  --nuit: #0e2a22; --bloc: #143429; --trait: #35594c; --encre: #f1fbf5; --encre2: #a9cbbd; --rose: #ff9fc4;
+  --makeup: #e7a0b8; --clothes: #9aa3d9; --sneakers: #7fc4d6; --cards: #e3c27a; --manga: #e0917a; --food: #a8d672;
+  --titre: Lexend, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --texte: -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bord: clamp(22px, 5vw, 64px);
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--nuit); color: var(--encre); font: 18px/1.6 var(--texte); }
+h1, h2 { font-family: var(--titre); font-weight: 900; margin: 0; line-height: 1.08; letter-spacing: -.01em; overflow-wrap: break-word; text-wrap: balance; }
+h1 { font-size: clamp(40px, 5.6vw, 76px); }
+h2 { font-size: clamp(30px, 3.8vw, 50px); }
+p { margin: 0; max-width: 54ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; border-radius: 4px; }
+img, svg { display: block; }
+img { width: 100%; height: auto; }
+.large { max-width: 1180px; margin: 0 auto; padding-inline: var(--bord); }
+header.large { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 26px; }
+header a { white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
+
+.bouton { display: inline-flex; align-items: center; min-height: 56px; padding: 0 34px 0 24px; border-radius: 6px 28px 28px 6px; background: var(--rose); color: var(--nuit); font: 700 18px var(--titre); text-decoration: none; }
+.bouton:hover { background: var(--encre); }
+.bouton:active { transform: translateY(1px); }
+.bouton.fonce { background: var(--nuit); color: var(--encre); }
+.bouton.fonce:hover { background: var(--bloc); }
+#marques .bouton:focus-visible, #marques a:focus-visible { outline-color: var(--nuit); }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-block: 24px 96px; }
+.hero p { margin: 24px 0 34px; font-size: 21px; line-height: 1.5; max-width: 34ch; }
+.hero .etat { margin: 18px 0 0; font-size: 16px; color: var(--encre2); }
+.ecran { border: 1px solid var(--trait); border-radius: 6px 44px 44px 6px; overflow: hidden; }
+.hero .ecran { max-width: 330px; justify-self: center; }
+
+.univers { padding-block: 0 112px; }
+.univers ul { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.univers li { padding: 14px 44px 16px 20px; border-radius: 6px 60px 60px 6px; color: #1a1410; font: 700 clamp(21px, 3vw, 36px)/1.2 var(--titre); }
+
+.fiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-bottom: 112px; }
+.fiche p, .rappels p { margin-top: 20px; }
+dl { margin: 30px 0 0; }
+dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--trait); }
+dt { color: var(--encre2); }
+dd { margin: 0; }
+
+#marques { background: var(--rose); color: var(--nuit); }
+#marques .large { padding-block: 92px 100px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); }
+#marques p + p { margin-top: 18px; }
+#marques .bouton { margin-top: 32px; }
+
+.rappels { padding-block: 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+
+footer { border-top: 1px solid var(--trait); color: var(--encre2); font-size: 16px; }
+footer .large { padding-block: 40px 56px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-bottom: 18px; color: var(--encre); }
+footer nav a { min-height: 44px; display: inline-flex; align-items: center; }
+footer p + p { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  .hero, .fiche, .rappels, #marques .large { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 12px 80px; }
+  .hero .ecran { max-width: 290px; justify-self: start; }
+  .univers, .fiche { padding-bottom: 80px; }
+  .fiche .ecran { order: 2; }
+  .rappels { padding-block: 80px; }
+  #marques .large { padding-block: 68px 76px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bouton:active { transform: none; } }
+</style>
+</head>
+<body>
+<header class="large">
+<svg role="img" aria-label="All Drops" width="156" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 140"><g transform="translate(0 0)"><path d="M0 110L37 0H61L98 110H73L66 88H32L25 110ZM39 67H59L49 35Z" fill="#f1fbf5" fill-rule="evenodd"/></g><g transform="translate(105 0)"><rect width="22" height="110" fill="#f1fbf5"/></g><g transform="translate(136 0)"><rect width="22" height="110" fill="#f1fbf5"/></g><g transform="translate(196 0) scale(1)"><g transform="translate(0 0)"><rect width="22" height="110" fill="#f1fbf5"/><path d="M28 11L38.00 11.00A44 44 0 0 1 72.67 82.09" fill="none" stroke="#ff9fc4" stroke-width="22"/><path d="M66.28 88.71A44 44 0 0 1 38.00 99.00H28" fill="none" stroke="#4d8571" stroke-width="22"/></g><g transform="translate(98 0)"><path d="M11 40V110M11 80C11 59 22 51 42 51" fill="none" stroke="#f1fbf5" stroke-width="22"/></g><g transform="translate(140 0)"><circle cx="35" cy="75" r="24" fill="none" stroke="#f1fbf5" stroke-width="22"/></g><g transform="translate(218 0)"><path d="M11 40V140" fill="none" stroke="#f1fbf5" stroke-width="22"/><circle cx="35" cy="75" r="24" fill="none" stroke="#f1fbf5" stroke-width="22"/></g><g transform="translate(292 0)"><g transform="translate(-490 0)"><path d="M538 57C533 51 526 49.5 519 49.5H516A12.75 12.75 0 0 0 516 75H524A12.75 12.75 0 0 1 524 100.5H520C511 100.5 503 98 497 91" fill="none" stroke="#f1fbf5" stroke-width="20"/></g></g></g></svg>
+<a href="#marques">Pour les marques</a>
+</header>
+
+<main>
+<section class="hero large">
+  <div>
+    <h1>Les drops à venir, avec leur date.</h1>
+    <p>All Drops annonce les sorties limitées de tes marques et te prévient avant l'ouverture.</p>
+    <a class="bouton" href="mailto:contact@pmcstudio.tech?subject=All%20Drops">Écrire à l'équipe</a>
+    <p class="etat">En test sur iPhone. Pas encore sur l'App Store.</p>
+  </div>
+  <div class="ecran"><img src="page/fiche.jpg" width="900" height="1659" fetchpriority="high" alt="Fiche d'une sortie Pokémon dans l'appli : compte à rebours J-25, date, lieu, source et bouton Me rappeler."></div>
+</section>
+
+<section class="univers large">
+  <h2>Six univers, un seul fil</h2>
+  <ul>
+    <li style="background: var(--makeup)">Maquillage</li>
+    <li style="background: var(--sneakers)">Sneakers</li>
+    <li style="background: var(--cards)">Cartes</li>
+    <li style="background: var(--clothes)">Vêtements</li>
+    <li style="background: var(--manga)">Manga &amp; figurines</li>
+    <li style="background: var(--food)">Collabs fast-food</li>
+  </ul>
+</section>
+
+<section class="fiche large">
+  <div class="ecran"><img src="page/carte.jpg" width="900" height="930" loading="lazy" alt="Une sortie dans le fil : marque, nom, compte à rebours J-25 et bouton Me rappeler."></div>
+  <div>
+    <h2>On dit d'où vient l'info</h2>
+    <p>Une date peut changer, une rumeur peut être fausse. Chaque sortie affiche donc sa source et son niveau de fiabilité.</p>
+    <dl>
+      <div><dt>Officiel</dt><dd>annoncé par la marque ou la boutique</dd></div>
+      <div><dt>Presse</dt><dd>vu dans un média</dd></div>
+      <div><dt>Rumeur</dt><dd>pas confirmé, et c'est écrit</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="marques">
+  <div class="large">
+    <h2>Vous êtes une marque ou une boutique</h2>
+    <div>
+      <p>All Drops s'adresse aux 15-25 ans en France. L'appli ne vend rien : les fiches renvoient vers le site de la marque, de la boutique ou du média qui annonce la sortie.</p>
+      <p>Nous voulons travailler avec vos liens d'affiliation et vos catalogues, pour afficher la bonne photo, le bon prix et le bon lien. Pas de code promo, pas de cashback, pas de publicité achetée sur votre nom.</p>
+      <p>Une erreur sur une sortie, une photo à retirer ? Écrivez-nous.</p>
+      <a class="bouton fonce" href="mailto:contact@pmcstudio.tech?subject=Partenariat%20All%20Drops">Proposer un partenariat</a>
+    </div>
+  </div>
+</section>
+
+<section class="rappels large">
+  <div>
+  <h2>Un rappel la veille, un autre une heure avant</h2>
+  <p>Tu choisis les sorties qui t'intéressent. L'appli peut aussi t'avertir d'un nouveau drop de tes marques, ou d'une date qui change.</p>
+  </div>
+  <div class="ecran"><img src="page/rappels.jpg" width="900" height="711" loading="lazy" alt="Réglages de l'appli : rappel la veille, rappel 1 h avant, nouveaux drops de mes marques, date d'un rappel qui change."></div>
+</section>
+</main>
+
+<footer>
+  <div class="large">
+    <nav aria-label="Pages légales">
+      <a href="confidentialite.html">Confidentialité et mentions légales</a>
+      <a href="cgu.html">Conditions d'utilisation</a>
+      <a href="mailto:contact@pmcstudio.tech">contact@pmcstudio.tech</a>
+    </nav>
+    <p>All Drops est éditée par PMC Studio, micro-entreprise française, SIRET 103 924 916 00010.</p>
+    <p>Les marques citées appartiennent à leurs propriétaires. Aucune n'est partenaire d'All Drops à ce jour.</p>
+  </div>
+</footer>
+</body>
+</html>
